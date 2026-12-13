@@ -4,6 +4,7 @@ const helmet = require("helmet");
 const morgan = require("morgan");
 const itemsRoutes = require("./routes/itemsRoutes");
 const ordersRoutes = require("./routes/ordersRoutes");
+const errorHandler = require("./middlewares/errorHandler");
 
 const app = express();
 
@@ -18,5 +19,7 @@ app.use("/orders", ordersRoutes);
 app.get("/health", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
+
+app.use(errorHandler);
 
 module.exports = app;
