@@ -61,4 +61,28 @@ async function getOrderById(req, res) {
   }
 }
 
-module.exports = { createOrder, listOrders, getOrderById };
+/**
+ * PATCH /orders/:id/cancel — cancels an order, rejecting it if already cancelled.
+ */
+async function cancelOrder(req, res) {
+  try {
+    const { id } = req.params;
+    const result = await orderService.cancelOrder(id);
+
+    if (result.status == "not_found") {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    if (result.status == "already_cancelled") {
+      return res.status(409).json({ message: "Order is already cancelled" });
+    }
+
+    res.status(200).json(mapOrderToResponse(result.order));
+  } catch (error) {
+    res.status(500).json({
+      message: "Could not cancel order",
+    });
+  }
+}
+
+module.exports = { createOrder, listOrders, getOrderById, cancelOrder };

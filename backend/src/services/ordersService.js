@@ -49,4 +49,25 @@ async function getOrderById(id) {
   return await orderRepository.findByID(id);
 }
 
-module.exports = { createOrder, listOrders, getOrderById };
+/**
+ * Cancels an order, recording its cancellation date.
+ * Rejects the cancellation if the order does not exist or is already cancelled.
+ * @param {number} id
+ * @returns {Promise<{ status: "not_found" | "already_cancelled" | "cancelled", order?: Order }>}
+ */
+async function cancelOrder(id) {
+  const order = await orderRepository.findByID(id);
+  if (!order) {
+    return { status: "not_found" };
+  }
+
+  if (order.cancelledAt) {
+    return { status: "already_cancelled" };
+  }
+
+  await orderRepository.cancel(id);
+  const cancelledOrder = await orderRepository.findByID(id);
+  return { status: "cancelled", order: cancelledOrder };
+}
+
+module.exports = { createOrder, listOrders, getOrderById, cancelOrder };

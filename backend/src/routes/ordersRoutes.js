@@ -13,5 +13,6 @@ router.post(
 );
 router.get("/", ordersController.listOrders);
 router.get("/:id", ordersController.getOrderById);
+router.patch("/:id/cancel", ordersController.cancelOrder);
 
 module.exports = router;
