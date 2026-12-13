@@ -1,0 +1,386 @@
+{
+  "info": {
+    "name": "Sales Orders Challenge API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }],
+  "item": [
+    {
+      "name": "Items",
+      "item": [
+        {
+          "name": "Create Item",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test item\",\n  \"price\": 199.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["items"]
+            }
+          },
+          "response": [
+            {
+              "name": "Item created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Test item\",\n  \"price\": 199.00\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/items",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["items"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 7,\n  \"name\": \"Test item\",\n  \"price\": \"199.00\",\n  \"updatedAt\": \"2026-12-13T03:52:57.381Z\",\n  \"createdAt\": \"2026-12-13T03:52:57.381Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Items",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["items"]
+            }
+          },
+          "response": [
+            {
+              "name": "Catalog list",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/items",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["items"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  { \"id\": 1, \"name\": \"Abrigo de lana para caballero\", \"price\": \"1899.00\" },\n  { \"id\": 2, \"name\": \"Cartera de piel para caballero\", \"price\": \"349.00\" },\n  { \"id\": 3, \"name\": \"Set de doctor para ni\u00f1os\", \"price\": \"299.00\" },\n  { \"id\": 4, \"name\": \"Jeans de corte slim para caballero\", \"price\": \"799.00\" },\n  { \"id\": 5, \"name\": \"Lentes de sol polarizados\", \"price\": \"459.00\" },\n  { \"id\": 6, \"name\": \"Tenis casuales\", \"price\": \"1099.00\" },\n  { \"id\": 7, \"name\": \"Test item\", \"price\": \"249.00\" }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Update Item Price",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 249.00\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/items/7",
+              "host": ["{{baseUrl}}"],
+              "path": ["items", "7"]
+            }
+          },
+          "response": [
+            {
+              "name": "Price updated",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{\n  \"price\": 249.00\n}" },
+                "url": {
+                  "raw": "{{baseUrl}}/items/7",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["items", "7"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 7,\n  \"name\": \"Test item\",\n  \"price\": 249,\n  \"createdAt\": \"2026-12-13T03:52:57.381Z\",\n  \"updatedAt\": \"2026-12-13T03:53:24.173Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Juan Perez\",\n  \"items\": [\n    { \"itemId\": 1, \"quantity\": 2 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["orders"]
+            }
+          },
+          "response": [
+            {
+              "name": "Order created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customerName\": \"Juan Perez\",\n  \"items\": [\n    { \"itemId\": 1, \"quantity\": 2 }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["orders"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 3,\n  \"createdAt\": \"12/12/2026\",\n  \"cancelledAt\": null,\n  \"customerName\": \"Juan Perez\",\n  \"items\": [\n    { \"name\": \"Abrigo de lana para caballero\", \"price\": \"1899.00\", \"quantity\": 2 }\n  ],\n  \"subtotal\": \"3798.00\",\n  \"tax\": \"607.68\",\n  \"total\": \"4405.68\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Orders",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["orders"]
+            }
+          },
+          "response": [
+            {
+              "name": "Orders list",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["orders"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 2,\n    \"createdAt\": \"12/12/2026\",\n    \"cancelledAt\": null,\n    \"customerName\": \"Prueba\",\n    \"items\": [{ \"name\": \"Abrigo de lana para caballero\", \"price\": \"299.00\", \"quantity\": 1 }],\n    \"subtotal\": \"100.00\",\n    \"tax\": \"16.00\",\n    \"total\": \"116.00\"\n  },\n  {\n    \"id\": 3,\n    \"createdAt\": \"12/12/2026\",\n    \"cancelledAt\": null,\n    \"customerName\": \"Juan Perez\",\n    \"items\": [{ \"name\": \"Abrigo de lana para caballero\", \"price\": \"1899.00\", \"quantity\": 2 }],\n    \"subtotal\": \"3798.00\",\n    \"tax\": \"607.68\",\n    \"total\": \"4405.68\"\n  }\n]"
+            },
+            {
+              "name": "Orders list (filtered by created date range, no matches)",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/orders?createdFrom=2026-12-13&createdTo=2026-12-13",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["orders"],
+                  "query": [
+                    { "key": "createdFrom", "value": "2026-12-13" },
+                    { "key": "createdTo", "value": "2026-12-13" }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "[]"
+            }
+          ]
+        },
+        {
+          "name": "Get Order by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/orders/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["orders", "2"]
+            }
+          },
+          "response": [
+            {
+              "name": "Order detail",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/orders/2",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["orders", "2"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 2,\n  \"createdAt\": \"12/12/2026\",\n  \"cancelledAt\": null,\n  \"customerName\": \"Prueba\",\n  \"items\": [{ \"name\": \"Abrigo de lana para caballero\", \"price\": \"299.00\", \"quantity\": 1 }],\n  \"subtotal\": \"100.00\",\n  \"tax\": \"16.00\",\n  \"total\": \"116.00\"\n}"
+            },
+            {
+              "name": "Order not found",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/orders/9999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["orders", "9999"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Order not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/orders/2/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["orders", "2", "cancel"]
+            }
+          },
+          "response": [
+            {
+              "name": "Order cancelled",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/orders/2/cancel",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["orders", "2", "cancel"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 2,\n  \"createdAt\": \"12/12/2026\",\n  \"cancelledAt\": \"13/12/2026\",\n  \"customerName\": \"Prueba\",\n  \"items\": [{ \"name\": \"Abrigo de lana para caballero\", \"price\": \"299.00\", \"quantity\": 1 }],\n  \"subtotal\": \"100.00\",\n  \"tax\": \"16.00\",\n  \"total\": \"116.00\"\n}"
+            },
+            {
+              "name": "Order already cancelled",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/orders/2/cancel",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["orders", "2", "cancel"]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Order is already cancelled\"\n}"
+            },
+            {
+              "name": "Order not found",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/orders/9999/cancel",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["orders", "9999", "cancel"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Order not found\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
