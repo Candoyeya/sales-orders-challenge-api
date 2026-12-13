@@ -12,5 +12,6 @@ router.post(
   ordersController.createOrder,
 );
 router.get("/", ordersController.listOrders);
+router.get("/:id", ordersController.getOrderById);
 
 module.exports = router;

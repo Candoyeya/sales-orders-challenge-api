@@ -40,4 +40,25 @@ async function listOrders(req, res) {
   }
 }
 
-module.exports = { createOrder, listOrders };
+/**
+ * GET /orders/:id — returns a single order by id, 404 if it does not exist.
+ */
+async function getOrderById(req, res) {
+  try {
+    const { id } = req.params;
+    const order = await orderService.getOrderById(id);
+
+    if (!order) {
+      return res.status(404).json({
+        message: "Order not found",
+      });
+    }
+    res.status(200).json(mapOrderToResponse(order));
+  } catch (error) {
+    res.status(500).json({
+      message: "Could not get order",
+    });
+  }
+}
+
+module.exports = { createOrder, listOrders, getOrderById };

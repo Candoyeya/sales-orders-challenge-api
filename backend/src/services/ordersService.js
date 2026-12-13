@@ -37,7 +37,16 @@ async function createOrder({ customerName, items }) {
  * @returns {Promise<Order[]>}
  */
 async function listOrders(filters) {
-  return orderRepository.findAll(filters);
+  return await orderRepository.findAll(filters);
 }
 
-module.exports = { createOrder, listOrders };
+/**
+ * Finds a single order by its id, with its line items and catalog item details.
+ * @param {number} id
+ * @returns {Promise<Order|null>}
+ */
+async function getOrderById(id) {
+  return await orderRepository.findByID(id);
+}
+
+module.exports = { createOrder, listOrders, getOrderById };
