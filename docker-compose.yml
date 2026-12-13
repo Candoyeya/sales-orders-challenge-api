@@ -17,5 +17,23 @@ services:
       timeout: 5s
       retries: 5
 
+  api:
+    build:
+      context: ./backend
+    container_name: sales-orders-api
+    restart: unless-stopped
+    environment:
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      DB_HOST: db
+      DB_PORT: 5432
+      PORT: ${PORT}
+    ports:
+      - "127.0.0.1:${PORT}:${PORT}"
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   db_data:

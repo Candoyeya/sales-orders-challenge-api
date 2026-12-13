@@ -12,7 +12,8 @@
     "migrate-db": "npx sequelize-cli db:migrate",
     "migrate-undo": "npx sequelize-cli db:migrate:undo",
     "seed-db": "npx sequelize-cli db:seed:all",
-    "seed-undo": "npx sequelize-cli db:seed:undo:all"
+    "seed-undo": "npx sequelize-cli db:seed:undo:all",
+    "docker-dev": "docker build -t sales-orders-api-backend . && docker run --rm -p 3000:3000 sales-orders-api-backend"
   },
   "keywords": [],
   "author": "",
