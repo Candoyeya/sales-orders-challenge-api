@@ -27,4 +27,17 @@ async function createOrder({ customerName, items }) {
   });
 }
 
-module.exports = { createOrder };
+/**
+ * Lists orders, optionally filtered by creation and cancellation date ranges.
+ * @param {object} [filters]
+ * @param {Date} [filters.createdFrom]
+ * @param {Date} [filters.createdTo]
+ * @param {Date} [filters.cancelledFrom]
+ * @param {Date} [filters.cancelledTo]
+ * @returns {Promise<Order[]>}
+ */
+async function listOrders(filters) {
+  return orderRepository.findAll(filters);
+}
+
+module.exports = { createOrder, listOrders };

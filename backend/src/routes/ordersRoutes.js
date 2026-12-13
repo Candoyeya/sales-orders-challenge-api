@@ -11,5 +11,6 @@ router.post(
   validateRequest,
   ordersController.createOrder,
 );
+router.get("/", ordersController.listOrders);
 
 module.exports = router;
