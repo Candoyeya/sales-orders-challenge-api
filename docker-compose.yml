@@ -29,6 +29,7 @@ services:
       DB_HOST: db
       DB_PORT: 5432
       PORT: ${PORT}
+      TZ: America/Mexico_City
     ports:
       - "127.0.0.1:${PORT}:${PORT}"
     depends_on:

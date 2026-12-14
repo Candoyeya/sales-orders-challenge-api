@@ -1,0 +1,29 @@
+<h2>Consulta de Órdenes</h2>
+
+<form [formGroup]="filters" (ngSubmit)="search()">
+  <label for="createdFrom">Desde</label>
+  <input id="createdFrom" type="date" formControlName="createdFrom" />
+
+  <label for="createdTo">Hasta</label>
+  <input id="createdTo" type="date" formControlName="createdTo" />
+
+  <label for="status">Estado</label>
+  <select id="status" formControlName="status">
+    <option value="all">Todas</option>
+    <option value="active">Activa</option>
+    <option value="cancelled">Cancelada</option>
+  </select>
+
+  <button type="submit">Buscar</button>
+</form>
+
+<ul>
+  @for (order of results(); track $index) {
+    <li>
+      Orden #{{ order.id }} — {{ order.customerName }} — {{ order.createdAt }} —
+      {{ order.cancelledAt ? 'Cancelada' : 'Activa' }} — Total: {{ order.total }}
+    </li>
+  } @empty {
+    <li>No se encontraron órdenes</li>
+  }
+</ul>
