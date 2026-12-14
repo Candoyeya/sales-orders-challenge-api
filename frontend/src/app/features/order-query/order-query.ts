@@ -24,6 +24,7 @@ export class OrderQuery implements OnInit {
   });
 
   results = signal<Order[]>([]);
+  expandedId = signal<number | null>(null);
 
   search() {
     const { createdFrom, createdTo, status } = this.filters.getRawValue();
@@ -36,5 +37,9 @@ export class OrderQuery implements OnInit {
       });
       this.results.set(filtered);
     });
+  }
+
+  toggleExpand(id: number) {
+    this.expandedId.update((current) => (current === id ? null : id));
   }
 }

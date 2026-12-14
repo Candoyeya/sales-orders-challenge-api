@@ -19,11 +19,27 @@
 
 <ul>
   @for (order of results(); track $index) {
-    <li>
-      Orden #{{ order.id }} — {{ order.customerName }} — {{ order.createdAt }} —
-      {{ order.cancelledAt ? 'Cancelada' : 'Activa' }} — Total: {{ order.total }}
+    <li [class.cancelled]="order.cancelledAt" (click)="toggleExpand(order.id)">
+      <div class="order-summary">
+        Orden #{{ order.id }} — {{ order.customerName }} — {{ order.createdAt }} —
+        {{ order.cancelledAt ? 'Cancelada' : 'Activa' }} — Total: ${{ order.total }}
+      </div>
+
+      @if (expandedId() === order.id) {
+        <ul class="order-items" (click)="$event.stopPropagation()">
+          @for (line of order.items; track line.name) {
+            <li>{{ line.name }} x{{ line.quantity }} — ${{ line.price }}</li>
+          }
+        </ul>
+
+        <div class="order-totals">
+          <p><b>Subtotal:</b> ${{ order.subtotal }}</p>
+          <p><b>Tax:</b> ${{ order.tax }}</p>
+          <p><b>Total:</b> ${{ order.total }}</p>
+        </div>
+      }
     </li>
   } @empty {
-    <li>No se encontraron órdenes</li>
+    <li class="empty-state">No se encontraron órdenes</li>
   }
 </ul>

@@ -1,12 +1,12 @@
 <form [formGroup]="form" (ngSubmit)="submit()">
-  <h2>New Order</h2>
+  <h2>Nueva Orden</h2>
 
   <label for="customerName">Cliente</label>
   <input id="customerName" type="text" formControlName="customerName" />
 
   <div formArrayName="items">
     @for (row of itemRows.controls; track $index) {
-      <div [formGroupName]="$index">
+      <div [formGroupName]="$index" class="item-row">
         <label for="itemId-{{ $index }}">Artículo</label>
         <select id="itemId-{{ $index }}" formControlName="itemId">
           <option [ngValue]="null">Selecciona un artículo</option>
@@ -28,7 +28,7 @@
   <button type="submit" [disabled]="form.invalid">Crear orden</button>
 
   @if (createdOrder(); as order) {
-    <div>
+    <div class="order-result">
       <h3>Orden #{{ order.id }} creada</h3>
       <p>Cliente: {{ order.customerName }}</p>
       <ul>
@@ -43,6 +43,6 @@
   }
 
   @if (error()) {
-    <p>No se pudo crear la orden</p>
+    <p class="error-message">No se pudo crear la orden</p>
   }
 </form>
