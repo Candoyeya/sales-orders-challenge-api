@@ -6,7 +6,7 @@ REST API for sales order management: create, query (with filters) and cancel sal
 
 ```
 sales-orders-challenge-api/
-├── docker-compose.yml       # orchestrates the api and db services together
+├── docker-compose.yml       # orchestrates the db, api and web services together
 ├── .env.example             # environment variable template
 ├── backend/
 │   ├── Dockerfile           # backend image (multi-stage, non-root, healthcheck)
@@ -25,7 +25,20 @@ sales-orders-challenge-api/
 │   │   ├── app.js           # Express app setup
 │   │   └── server.js        # entry point
 │   └── tests/unit/          # Jest unit tests
-├── frontend/                 # Angular UI (optional, not yet implemented)
+├── frontend/                 # Angular UI: item/order creation and order query screens
+│   ├── Dockerfile            # frontend image (multi-stage: build with Node, serve with Nginx)
+│   ├── nginx.conf            # SPA routing fallback for Angular Router
+│   ├── package.json
+│   └── src/
+│       ├── app/
+│       │   ├── core/
+│       │   │   ├── models/       # TypeScript interfaces mirroring API responses
+│       │   │   └── services/     # HTTP data access (ItemService, OrderService)
+│       │   └── features/
+│       │       ├── item-form/      # catalog item creation
+│       │       ├── order-form/     # order creation with dynamic item rows
+│       │       └── order-query/    # order search by date and status
+│       └── styles.css        # design tokens (colors, typography, spacing)
 ├── postman/
 │   └── SalesOrdersAPI.postman_collection.json
 └── docs/
@@ -35,7 +48,7 @@ sales-orders-challenge-api/
 ## Requirements
 
 - [Docker](https://www.docker.com/) and Docker Compose (recommended way to run the project).
-- Node.js `26.15.0` (LTS) and npm `11.21.3` only if you want to run the backend outside Docker — matching versions avoid `EBADENGINE` warnings from the project's dependencies.
+- Node.js `26.15.0` (LTS) and npm `11.21.3` — only if you want to run the backend or the frontend outside Docker. Matching versions avoid `EBADENGINE` warnings from the project's dependencies.
 - PostgreSQL `19` reachable at the host/port configured in `.env`, if not using the Docker Compose database service.
 
 ## Environment variables
@@ -58,13 +71,13 @@ cp .env.example .env
 
 ### Option A — Docker Compose (recommended)
 
-Builds and starts the database and the API together; the API waits for the database's health check before starting.
+Builds and starts the database, the API and the web interface together; the API waits for the database's health check before starting.
 
 ```bash
 docker compose up --build
 ```
 
-The API will be available at `http://localhost:${PORT}` (default `3000`).
+The API will be available at `http://localhost:${PORT}` (default `3000`), and the web interface at `http://localhost:8080`.
 
 ### Option B — Backend only, outside Docker
 
@@ -75,6 +88,18 @@ cd backend
 npm install
 npm run dev
 ```
+
+### Option C — Frontend only, outside Docker
+
+Requires the API reachable at `http://localhost:3000` (either via Docker Compose or Option B).
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+The Angular dev server will be available at `http://localhost:4200`.
 
 ## Generating the database schema
 
@@ -120,6 +145,14 @@ Unit tests cover order totals calculation (including rounding), the frozen-prici
 | `GET` | `/orders` | List orders, optionally filtered by `createdFrom`/`createdTo`/`cancelledFrom`/`cancelledTo` |
 | `GET` | `/orders/:id` | Get a single order by id |
 | `PATCH` | `/orders/:id/cancel` | Cancel an order |
+
+## Frontend
+
+An optional Angular web interface is included, covering:
+
+- **Item creation** — add catalog items with name and price.
+- **Order creation** — select a customer name and multiple catalog items with quantities; prices are frozen at creation time.
+- **Order query** — search orders by creation date range and status (active/cancelled), with an expandable view of each order's items, subtotal, tax and total.
 
 ## License
 

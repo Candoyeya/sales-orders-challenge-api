@@ -1,0 +1,18 @@
+<header class="app-header">
+  <button class="menu-button" (click)="toggleMenu()" aria-label="Abrir menú">☰</button>
+  <span class="app-title">Ordenes de Venta</span>
+</header>
+
+@if (menuOpen()) {
+  <div class="drawer-backdrop" (click)="closeMenu()"></div>
+  <nav class="drawer">
+    <button class="drawer-close" (click)="closeMenu()" aria-label="Cerrar menú">✕</button>
+    <a routerLink="/items" (click)="closeMenu()">Artículos</a>
+    <a routerLink="/orders" (click)="closeMenu()">Órdenes</a>
+    <a routerLink="/orders-query" (click)="closeMenu()">Consultar Órdenes</a>
+  </nav>
+}
+
+<main class="app-content">
+  <router-outlet />
+</main>

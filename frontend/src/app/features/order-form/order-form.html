@@ -1,0 +1,48 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Nueva Orden</h2>
+
+  <label for="customerName">Cliente</label>
+  <input id="customerName" type="text" formControlName="customerName" />
+
+  <div formArrayName="items">
+    @for (row of itemRows.controls; track $index) {
+      <div [formGroupName]="$index" class="item-row">
+        <label for="itemId-{{ $index }}">Artículo</label>
+        <select id="itemId-{{ $index }}" formControlName="itemId">
+          <option [ngValue]="null">Selecciona un artículo</option>
+          @for (item of items(); track item.id) {
+            <option [ngValue]="item.id">{{ item.name }} - {{ item.price }}</option>
+          }
+        </select>
+
+        <label for="quantity-{{ $index }}">Cantidad</label>
+        <input id="quantity-{{ $index }}" type="number" formControlName="quantity" />
+
+        <button type="button" (click)="removeItemRow($index)">Quitar</button>
+      </div>
+    }
+  </div>
+
+  <button type="button" (click)="addItemRow()">+ Agregar artículo</button>
+
+  <button type="submit" [disabled]="form.invalid">Crear orden</button>
+
+  @if (createdOrder(); as order) {
+    <div class="order-result">
+      <h3>Orden #{{ order.id }} creada</h3>
+      <p>Cliente: {{ order.customerName }}</p>
+      <ul>
+        @for (line of order.items; track line.name) {
+          <li>{{ line.name }} x{{ line.quantity }} — {{ line.price }}</li>
+        }
+      </ul>
+      <p>Subtotal: {{ order.subtotal }}</p>
+      <p>Tax: {{ order.tax }}</p>
+      <p>Total: {{ order.total }}</p>
+    </div>
+  }
+
+  @if (error()) {
+    <p class="error-message">No se pudo crear la orden</p>
+  }
+</form>

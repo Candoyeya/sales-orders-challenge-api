@@ -29,11 +29,22 @@ services:
       DB_HOST: db
       DB_PORT: 5432
       PORT: ${PORT}
+      TZ: America/Mexico_City
     ports:
       - "127.0.0.1:${PORT}:${PORT}"
     depends_on:
       db:
         condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+    container_name: sales-orders-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
 
 volumes:
   db_data:
